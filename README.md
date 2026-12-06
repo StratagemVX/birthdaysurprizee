@@ -6,6 +6,8 @@
 
 ---
 
+[View screenshots](#14-user-guide--screenshots) · [Run locally](#20-installation-development--deployment) · [Try the walkthrough](#23-evaluator-walkthrough--5-minute-demo-script)
+
 ## Table of Contents
 
 1. [Executive Summary](#1-executive-summary)
@@ -110,6 +112,8 @@ Not applicable — static/UI presentation project without numerical optimization
 Running `node tests/verify_site.mjs` verifies all HTML entry points, JS modules, and 38 tracked photos.
 
 ## 14. User Guide & Screenshots
+
+Open `index.html` for the greeting, then visit `memoryTree.html` for the interactive Memory Tree. Compare the tree view with the opening page as you explore the celebration.
 
 ### Desktop View (`1440×900`)
 ![birthdaysurprizee Desktop Overview](docs/screenshots/overview-desktop.png)
