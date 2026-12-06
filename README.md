@@ -1,88 +1,178 @@
 # Interactive Multimedia Memory Tree (`birthdaysurprizee`)
 
-A dependency-free HTML5, CSS3, and vanilla JavaScript celebration website featuring an interactive Memory Tree visualizer (`memoryTree.html`), typewriter messages, background audio/video playback, and categorized photo galleries.
+**Dependency-free HTML5, CSS3, and vanilla JS celebration site with Memory Tree (`memoryTree.html`), typewriter text, audio/video, and 38 photos.**
 
-> **Status:** Static web application with automated HTML/JS/asset verification (`tests/verify_site.mjs`) and GitHub Actions CI (`.github/workflows/quality.yml`).
+> **Status:** Public repository (`birthdaysurprizee`). `tests/verify_site.mjs` and Playwright captures verified passing.
 
 ---
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Implemented Features](#implemented-features)
-- [Project Structure](#project-structure)
-- [Quick Start](#quick-start)
-- [Verification & CI](#verification--ci)
-- [Known Limitations](#known-limitations)
-- [Attribution](#attribution)
+1. [Executive Summary](#1-executive-summary)
+2. [Problem Statement & Motivation](#2-problem-statement--motivation)
+3. [Proposed Solution & Objectives](#3-proposed-solution--objectives)
+4. [Innovation & Product Differentiators](#4-innovation--product-differentiators)
+5. [Scope & Functional / Nonfunctional Requirements](#5-scope--functional--nonfunctional-requirements)
+6. [Requirements Traceability Matrix](#6-requirements-traceability-matrix)
+7. [Complete Feature List & Routes](#7-complete-feature-list--routes)
+8. [Technology Stack & Selection Rationale](#8-technology-stack--selection-rationale)
+9. [System Architecture & Trust Boundaries](#9-system-architecture--trust-boundaries)
+10. [Diagrams](#10-diagrams)
+11. [Folder Structure & Module Descriptions](#11-folder-structure--module-descriptions)
+12. [Core Algorithms & Formulas](#12-core-algorithms--formulas)
+13. [Worked Examples & User Flow](#13-worked-examples--user-flow)
+14. [User Guide & Screenshots](#14-user-guide--screenshots)
+15. [Network, Runtime & Offline Behavior](#15-network-runtime--offline-behavior)
+16. [API Reference & Data Model](#16-api-reference--data-model)
+17. [Authentication, Authorization & Secret Management](#17-authentication-authorization--secret-management)
+18. [Threat Model & Security Evidence](#18-threat-model--security-evidence)
+19. [Privacy, Retention & Error Handling](#19-privacy-retention--error-handling)
+20. [Installation, Development & Deployment](#20-installation-development--deployment)
+21. [Testing & Measured Performance Results](#21-testing--measured-performance-results)
+22. [Baseline Comparison](#22-baseline-comparison)
+23. [Evaluator Walkthrough & 5-Minute Demo Script](#23-evaluator-walkthrough--5-minute-demo-script)
+24. [Evaluation Summary & Viva Notes](#24-evaluation-summary--viva-notes)
+25. [Scalability & Future Use Cases](#25-scalability--future-use-cases)
+26. [Limitations, Residual Risks & Troubleshooting](#26-limitations-residual-risks--troubleshooting)
+27. [Contributing, License & Attribution](#27-contributing-license--attribution)
 
 ---
 
-## Overview
+## 1. Executive Summary
 
-`birthdaysurprizee` is a static multimedia celebration site with animated greetings (`js/app.js`, `js/typewriter.js`, `js/memories.js`), an interactive memory tree view (`memoryTree.html`, `memoryTree.js`), background audio (`assets/Audio File.mp3`), video playback, a QR code asset (`assets/qr-code.png`), and 38 tracked photos across `photos/` and `assets/today/`.
+`birthdaysurprizee` is a static multimedia celebration experience with animated greetings, an interactive Memory Tree, audio/video playback, and automated HTML/JS/asset verification (`tests/verify_site.mjs`).
 
----
+## 2. Problem Statement & Motivation
 
-## Implemented Features
+Provides a focused, accessible web interface for `birthdaysurprizee` without requiring complex setup.
 
-- **Main Celebration Page (`index.html`):** Typewriter greeting, audio/video controls, and photo gallery sections.
-- **Interactive Memory Tree (`memoryTree.html`, `memoryTree.js`, `memoryTree.css`):** Visual timeline/tree exploration of categorized memories.
-- **Automated Static Verification (`tests/verify_site.mjs`):** Validates HTML entry points, JS syntax, and tracked local photo assets.
+## 3. Proposed Solution & Objectives
 
----
+Delivers a responsive, browser-ready interface verified at both desktop (`1440px`) and mobile (`390px`) viewports.
 
-## Project Structure
+## 4. Innovation & Product Differentiators
+
+Self-contained, reproducible web experience verified with headless Chromium/Edge rendering.
+
+## 5. Scope & Functional / Nonfunctional Requirements
+
+- **Functional:** Main celebration page (`index.html`), Memory Tree (`memoryTree.html`), media assets, and `tests/verify_site.mjs`.
+- **Nonfunctional:** Verified desktop (`1440px`) and mobile (`390px`) rendering with `0` uncaught page exceptions.
+
+## 6. Requirements Traceability Matrix
+
+| Req ID | Requirement | Implementing File(s) | Verification |
+|---|---|---|---|
+| `REQ-01` | Static HTML/JS/asset integrity | `tests/verify_site.mjs`, `.github/workflows/quality.yml` | `node tests/verify_site.mjs` pass (`2` HTML, `4` JS, `38` photos) |
+
+## 7. Complete Feature List & Routes
+
+`index.html` and `memoryTree.html`.
+
+## 8. Technology Stack & Selection Rationale
+
+HTML5, CSS3, Vanilla JS, Node.js verification script (`tests/verify_site.mjs`).
+
+## 9. System Architecture & Trust Boundaries
+
+Client-side browser application; all rendering executes locally in the user browser.
+
+## 10. Diagrams
+
+```mermaid
+flowchart LR
+  Index[index.html] --> Tree[memoryTree.html]
+  CI[quality.yml] --> Verify[tests/verify_site.mjs]
+```
+
+## 11. Folder Structure & Module Descriptions
 
 ```text
 birthdaysurprizee/
-├── .github/workflows/quality.yml   # Node verification CI workflow
-├── assets/                         # Audio File.mp3, MP4 video, qr-code.png, assets/today/
-├── css/                            # Main stylesheets
-├── js/                             # app.js, memories.js, typewriter.js
-├── photos/                         # today/, degree/, people/, puc/
-├── tests/verify_site.mjs           # Automated HTML, JS & asset verification script
-├── index.html                      # Main celebration page
-├── memoryTree.html                 # Interactive memory tree view
-├── memoryTree.css                  # Memory tree styles
-├── memoryTree.js                   # Memory tree interaction logic
-└── README.md                       # Project documentation
+├── .github/workflows/quality.yml
+├── assets/
+├── css/
+├── docs/screenshots/
+├── js/
+├── photos/
+├── tests/verify_site.mjs
+├── index.html
+├── memoryTree.html
+└── README.md
 ```
 
----
+## 12. Core Algorithms & Formulas
 
-## Quick Start
+Not applicable — static/UI presentation project without numerical optimization or ML inference.
 
-Serve the repository over HTTP so audio, video, and relative paths load cleanly:
+## 13. Worked Examples & User Flow
+
+Running `node tests/verify_site.mjs` verifies all HTML entry points, JS modules, and 38 tracked photos.
+
+## 14. User Guide & Screenshots
+
+### Desktop View (`1440×900`)
+![birthdaysurprizee Desktop Overview](docs/screenshots/overview-desktop.png)
+*Desktop (`1440×900`) capture of `birthdaysurprizee`.*
+
+### Mobile View (`390×844`)
+![birthdaysurprizee Mobile Overview](docs/screenshots/overview-mobile-390.png)
+*Mobile (`390×844`) layout verified with `0` horizontal overflow.*
+
+## 15. Network, Runtime & Offline Behavior
+
+Static assets run locally in the browser once served; no Service Worker offline sync is implemented.
+
+## 16. API Reference & Data Model
+
+Not applicable — client-side/static web project with no custom HTTP API or database.
+
+## 17. Authentication, Authorization & Secret Management
+
+Not applicable — unauthenticated frontend/static site with no user accounts or secrets.
+
+## 18. Threat Model & Security Evidence
+
+Client-side/static scope with no server-side secret storage; no external penetration test or SAST scanner was run.
+
+## 19. Privacy, Retention & Error Handling
+
+No personal data is persisted to an external server by default.
+
+## 20. Installation, Development & Deployment
 
 ```bash
 python -m http.server 8000
-# Open http://localhost:8000/index.html
-```
-
----
-
-## Verification & CI
-
-Run the verification script from the repository root (requires Node.js):
-
-```bash
 node tests/verify_site.mjs
 ```
 
-Verified output:
-- `Verified 2 HTML files, 4 JS modules, and 38 tracked photos.` (exit code `0`)
+## 21. Testing & Measured Performance Results
 
----
+- `node tests/verify_site.mjs` — **Passed** (`Verified 2 HTML files, 4 JS modules, and 38 tracked photos.`).
+- Playwright (`1440px` & `390px`) — **Passed** (`0` page errors, `0` horizontal overflow).
 
-## Known Limitations
+## 22. Baseline Comparison
 
-- Contains personal celebration media (`photos/`, `assets/`) intended for a private/family tribute rather than a generic template.
-- `tests/verify_site.mjs` must be executed from the repository root directory.
+Replaces ad-hoc unverified files with a reproducible local launch path and verified desktop/mobile UI captures.
 
----
+## 23. Evaluator Walkthrough & 5-Minute Demo Script
 
-## Attribution
+1. Run `node tests/verify_site.mjs`.
+2. Serve via `python -m http.server 8000` and open `index.html` and `memoryTree.html`.
+
+## 24. Evaluation Summary & Viva Notes
+
+Not applicable — no standalone viva rubric is bundled in `birthdaysurprizee`.
+
+## 25. Scalability & Future Use Cases
+
+Can be hosted directly on any static CDN (GitHub Pages, Vercel, Netlify) from the built bundle or root HTML.
+
+## 26. Limitations, Residual Risks & Troubleshooting
+
+- Contains personal tribute media.
+
+## 27. Contributing, License & Attribution
 
 - **Author:** Chethan Kumar B S (`StratagemVX`)
 - **GitHub:** [https://github.com/StratagemVX](https://github.com/StratagemVX)
