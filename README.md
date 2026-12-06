@@ -1,49 +1,88 @@
-# Amulya's Birthday Surprise (`birthdaysurprizee`) — Interactive Multimedia Memory Tree
+# Interactive Multimedia Memory Tree (`birthdaysurprizee`)
 
-> Dependency-free HTML5, CSS3, and vanilla JavaScript celebration website featuring a Memory Tree visualizer (`memoryTree.html`, `memoryTree.js`), typewriter messages (`js/typewriter.js`), photo timelines (`photos/` & `assets/today/`), background audio (`assets/Audio File.mp3`), and tribute video playback.
+A dependency-free HTML5, CSS3, and vanilla JavaScript celebration website featuring an interactive Memory Tree visualizer (`memoryTree.html`), typewriter messages, background audio/video playback, and categorized photo galleries.
 
-[![HTML5](https://img.shields.io/badge/HTML5-Static%20Site-orange.svg)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-Responsive-blue.svg)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla%20ES-yellow.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+> **Status:** Static web application with automated HTML/JS/asset verification (`tests/verify_site.mjs`) and GitHub Actions CI (`.github/workflows/quality.yml`).
 
 ---
 
-## Executive Overview
+## Table of Contents
 
-**`birthdaysurprizee`** is a static multimedia celebration experience featuring animated greetings (`js/app.js`, `js/typewriter.js`, `js/memories.js`), an interactive memory tree view (`memoryTree.html`, `memoryTree.js`), background audio/video playback, QR sharing asset (`assets/qr-code.png`), and categorized photo folders (`photos/today/`, `photos/degree/`, `photos/people/`, `photos/puc/`, `assets/today/`).
-
-> **Quality & CI Status (`main` vs. Open Draft PR #2 — `maintenance/repository-quality-improvements`):**
-> - **PR #2** adds `.gitignore`, automated static HTML/JavaScript/asset verification (`tests/verify_site.mjs`), and `.github/workflows/quality.yml` (verified passing in CI).
+- [Overview](#overview)
+- [Implemented Features](#implemented-features)
+- [Project Structure](#project-structure)
+- [Quick Start](#quick-start)
+- [Verification & CI](#verification--ci)
+- [Known Limitations](#known-limitations)
+- [Attribution](#attribution)
 
 ---
 
-## Project Structure & Verification
+## Overview
+
+`birthdaysurprizee` is a static multimedia celebration site with animated greetings (`js/app.js`, `js/typewriter.js`, `js/memories.js`), an interactive memory tree view (`memoryTree.html`, `memoryTree.js`), background audio (`assets/Audio File.mp3`), video playback, a QR code asset (`assets/qr-code.png`), and 38 tracked photos across `photos/` and `assets/today/`.
+
+---
+
+## Implemented Features
+
+- **Main Celebration Page (`index.html`):** Typewriter greeting, audio/video controls, and photo gallery sections.
+- **Interactive Memory Tree (`memoryTree.html`, `memoryTree.js`, `memoryTree.css`):** Visual timeline/tree exploration of categorized memories.
+- **Automated Static Verification (`tests/verify_site.mjs`):** Validates HTML entry points, JS syntax, and tracked local photo assets.
+
+---
+
+## Project Structure
 
 ```text
 birthdaysurprizee/
-├── .github/workflows/quality.yml   # Node verification CI (PR #2)
+├── .github/workflows/quality.yml   # Node verification CI workflow
 ├── assets/                         # Audio File.mp3, MP4 video, qr-code.png, assets/today/
-├── css/                            # Stylesheets
+├── css/                            # Main stylesheets
 ├── js/                             # app.js, memories.js, typewriter.js
 ├── photos/                         # today/, degree/, people/, puc/
-├── tests/verify_site.mjs           # HTML, JS syntax & local link check (PR #2)
+├── tests/verify_site.mjs           # Automated HTML, JS & asset verification script
 ├── index.html                      # Main celebration page
 ├── memoryTree.html                 # Interactive memory tree view
-└── memoryTree.js                   # Memory tree interaction logic
-```
-
-```bash
-# Serve locally to ensure audio/media/paths load cleanly:
-python -m http.server 8000
-
-# Run verification script (PR #2):
-node tests/verify_site.mjs
+├── memoryTree.css                  # Memory tree styles
+├── memoryTree.js                   # Memory tree interaction logic
+└── README.md                       # Project documentation
 ```
 
 ---
 
-## Contributor Attribution
+## Quick Start
 
-- **Creator:** Chethan Kumar B S (`StratagemVX`)
+Serve the repository over HTTP so audio, video, and relative paths load cleanly:
+
+```bash
+python -m http.server 8000
+# Open http://localhost:8000/index.html
+```
+
+---
+
+## Verification & CI
+
+Run the verification script from the repository root (requires Node.js):
+
+```bash
+node tests/verify_site.mjs
+```
+
+Verified output:
+- `Verified 2 HTML files, 4 JS modules, and 38 tracked photos.` (exit code `0`)
+
+---
+
+## Known Limitations
+
+- Contains personal celebration media (`photos/`, `assets/`) intended for a private/family tribute rather than a generic template.
+- `tests/verify_site.mjs` must be executed from the repository root directory.
+
+---
+
+## Attribution
+
+- **Author:** Chethan Kumar B S (`StratagemVX`)
 - **GitHub:** [https://github.com/StratagemVX](https://github.com/StratagemVX)
-- **Portfolio:** [https://chethan-kumar-portfolio.vercel.app/](https://chethan-kumar-portfolio.vercel.app/)
